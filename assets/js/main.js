@@ -1,4 +1,4 @@
-/* 얼굴빛에스테틱 홈페이지 v3 — 메뉴 클릭 즉시 전환형 7페이지 (의존성 없음)
+/* 얼굴빛에스테틱 홈페이지 v5 — 메뉴 클릭 즉시 전환형 7페이지 + 무보정 전후 비교 3장 모달 (의존성 없음)
    휠 · 스와이프 · 키보드 페이지 넘김 없음. 상단 메뉴 / 모바일 미니 탭 / 로고 클릭으로만 이동. */
 (function () {
   'use strict';
@@ -101,6 +101,7 @@
       catch (err) { /* noop */ }
     }
     if (idx !== current) setActive(idx);
+    if (baOpen) closeBa();
     if (isMembership) openMem();
     else if (memOpen) closeMem();
   }
@@ -150,9 +151,51 @@
     b.addEventListener('click', function () { closeMem(); });
   });
 
+  /* ---------- 무보정 전후 비교 모달 (v5) ---------- */
+  var baModal = document.getElementById('baModal');
+  var baOpeners = Array.prototype.slice.call(document.querySelectorAll('[data-ba-open]'));
+  var baClosers = Array.prototype.slice.call(document.querySelectorAll('[data-ba-close]'));
+  var baOpen = false;
+  var baReturnFocus = null;
+
+  function openBa(btn) {
+    if (!baModal || baOpen) return;
+    var img = document.getElementById('baModalImg');
+    var title = document.getElementById('baModalTitle');
+    var meta = document.getElementById('baModalMeta');
+    if (img) {
+      img.src = btn.getAttribute('data-ba-img') || img.getAttribute('src');
+      img.alt = btn.getAttribute('data-ba-alt') || img.getAttribute('alt');
+    }
+    if (title) title.textContent = btn.getAttribute('data-ba-title') || '';
+    if (meta) meta.textContent = btn.getAttribute('data-ba-meta') || '';
+    baOpen = true;
+    baReturnFocus = btn;
+    baModal.hidden = false;
+    document.body.classList.add('modal-open');
+    var cbtn = baModal.querySelector('.ba-modal-close');
+    if (cbtn) cbtn.focus({ preventScroll: true });
+  }
+  function closeBa() {
+    if (!baModal || !baOpen) return;
+    baOpen = false;
+    baModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    var back = baReturnFocus && document.body.contains(baReturnFocus) ? baReturnFocus : null;
+    baReturnFocus = null;
+    if (back) back.focus({ preventScroll: true });
+  }
+  baOpeners.forEach(function (b) {
+    b.addEventListener('click', function () { openBa(b); });
+  });
+  baClosers.forEach(function (b) {
+    b.addEventListener('click', function () { closeBa(); });
+  });
+
   /* ---------- 키보드: 페이지 넘김 없음 (Esc만) ---------- */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if (baOpen) { closeBa(); return; }
     if (memOpen) { closeMem(); return; }
     if (menuOpen) {
       setMenu(false);

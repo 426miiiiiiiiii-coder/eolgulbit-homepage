@@ -20,7 +20,7 @@
 
   <link rel="preload" as="image" href="assets/img/banner_pc.jpg" media="(min-width: 821px)">
   <link rel="preload" as="image" href="assets/img/banner_mobile.jpg" media="(max-width: 820px)">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
 
   <script type="application/ld+json">
   {
@@ -462,6 +462,54 @@
             </div>
           </div>
 
+          <div class="ba-block">
+            <div class="ba-head">
+              <h3 class="ba-title" id="baTitle">실제 무보정 전후 비교</h3>
+              <p class="ba-sub">촬영 원본 그대로 · 색·밝기 보정 0% · 개인차 있음</p>
+            </div>
+            <div class="ba-row">
+              <button class="ba-card" type="button" data-ba-open
+                data-ba-img="assets/img/ba_s02.webp"
+                data-ba-alt="볼 유분과 요철 무보정 전후 비교 사진 (2025.07.04)"
+                data-ba-title="볼 · 유분과 요철"
+                data-ba-meta="2025.07.04 · 77분">
+                <span class="ba-thumb"><img src="assets/img/ba_s02.webp" alt="볼 유분과 요철 무보정 전후 비교 사진 — 2025.07.04" width="1080" height="1350" loading="lazy"></span>
+                <span class="ba-info">
+                  <span class="ba-en" lang="en">BEFORE &amp; AFTER</span>
+                  <span class="ba-name">볼 · 유분과 요철</span>
+                  <span class="ba-meta">2025.07.04 · 77분</span>
+                  <span class="ba-more">크게 보기 <span aria-hidden="true">→</span></span>
+                </span>
+              </button>
+              <button class="ba-card" type="button" data-ba-open
+                data-ba-img="assets/img/ba_s01.webp"
+                data-ba-alt="볼 붉은기 무보정 전후 비교 사진 (2025.07.02)"
+                data-ba-title="볼 · 붉은기"
+                data-ba-meta="2025.07.02 · 44분">
+                <span class="ba-thumb"><img src="assets/img/ba_s01.webp" alt="볼 붉은기 무보정 전후 비교 사진 — 2025.07.02" width="1080" height="1350" loading="lazy"></span>
+                <span class="ba-info">
+                  <span class="ba-en" lang="en">BEFORE &amp; AFTER</span>
+                  <span class="ba-name">볼 · 붉은기</span>
+                  <span class="ba-meta">2025.07.02 · 44분</span>
+                  <span class="ba-more">크게 보기 <span aria-hidden="true">→</span></span>
+                </span>
+              </button>
+              <button class="ba-card" type="button" data-ba-open
+                data-ba-img="assets/img/ba_s11.webp"
+                data-ba-alt="볼 붉은 자국 무보정 전후 비교 사진 (2025.10.14)"
+                data-ba-title="볼 · 붉은 자국"
+                data-ba-meta="2025.10.14 · 77분">
+                <span class="ba-thumb"><img src="assets/img/ba_s11.webp" alt="볼 붉은 자국 무보정 전후 비교 사진 — 2025.10.14" width="1080" height="1350" loading="lazy"></span>
+                <span class="ba-info">
+                  <span class="ba-en" lang="en">BEFORE &amp; AFTER</span>
+                  <span class="ba-name">볼 · 붉은 자국</span>
+                  <span class="ba-meta">2025.10.14 · 77분</span>
+                  <span class="ba-more">크게 보기 <span aria-hidden="true">→</span></span>
+                </span>
+              </button>
+            </div>
+          </div>
+
           <div class="rev-foot">
             <div class="rev-mascots">
               <img src="assets/img/mascot_eori_aha.webp" alt="감탄하는 얼이 캐릭터" width="148" height="220">
@@ -630,6 +678,23 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=4"></script>
+  <!-- ============ BEFORE & AFTER MODAL (무보정 전후 비교 확대) ============ -->
+  <div class="ba-modal" id="baModal" hidden>
+    <div class="ba-modal-backdrop" data-ba-close></div>
+    <div class="ba-modal-panel" role="dialog" aria-modal="true" aria-labelledby="baModalTitle">
+      <button class="ba-modal-close" type="button" data-ba-close aria-label="전후 비교 사진 닫기"><span aria-hidden="true">×</span></button>
+      <figure class="ba-modal-figure">
+        <img id="baModalImg" src="assets/img/ba_s02.webp" alt="무보정 전후 비교 사진" width="1080" height="1350">
+      </figure>
+      <div class="ba-modal-cap">
+        <p class="ba-modal-en" lang="en">BEFORE &amp; AFTER</p>
+        <h3 id="baModalTitle">볼 · 유분과 요철</h3>
+        <p class="ba-modal-meta" id="baModalMeta">2025.07.04 · 77분</p>
+        <p class="ba-modal-note" id="baModalNote">촬영 원본 그대로 · 색·밝기 보정 0% · 관리 효과에는 개인차가 있습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js?v=5"></script>
 </body>
 </html>
