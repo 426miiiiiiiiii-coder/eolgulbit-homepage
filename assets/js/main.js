@@ -1,7 +1,7 @@
-/* 얼굴빛에스테틱 홈페이지 v7 — 메뉴 클릭 즉시 전환형 7페이지
+/* 얼굴빛에스테틱 홈페이지 v8 — 메뉴 클릭 즉시 전환형 7페이지
    · 해시 라우터 (#home #brand #face #body #process #reviews #contact)
-   · 회원권 모달 · 무보정 전후 비교 모달 · 원장 프로필 모달 · 모바일 메뉴 · 카드 선택 칩
-   · 의존성 없음 · 휠/터치 스와이프/키보드 페이지 넘김 코드 0줄 */
+   · 회원권 모달 · D-1 무보정 전후 비교 갤러리(카테고리 탭·페이저·확대 모달 ‹ › ← →) · 원장 프로필 모달
+   · 모바일 메뉴 · 카드 선택 칩 · 의존성 없음 · 휠/터치 스와이프/키보드 페이지 넘김 코드 0줄 */
 (function () {
   'use strict';
 
@@ -154,28 +154,90 @@
     b.addEventListener('click', function () { closeMem(); });
   });
 
-  /* ---------- 무보정 전후 비교 모달 ---------- */
+  /* ---------- v8: 무보정 전후 비교 D-1 갤러리 (카테고리 탭 · 4/3/2장 페이저) ---------- */
+  var baGallery = document.getElementById('baGallery');
+  var baCards = Array.prototype.slice.call(document.querySelectorAll('#baGallery .ba-card'));
+  var baTabs = Array.prototype.slice.call(document.querySelectorAll('#baGallery .ba-tab'));
+  var baPrev = document.querySelector('#baGallery .ba-prev');
+  var baNext = document.querySelector('#baGallery .ba-next');
+  var baCount = document.getElementById('baCount');
+  var baFilter = 'all';
+  var baPage = 0;
+  var baList = baCards.slice();
+
+  function baPerView() {
+    if (window.matchMedia('(max-width: 760px)').matches) return 2;
+    if (window.matchMedia('(max-width: 1180px)').matches) return 3;
+    return 4;
+  }
+  function baPad(n) { return (n < 10 ? '0' : '') + n; }
+  function baApplyFilter() {
+    baList = baCards.filter(function (c) {
+      return baFilter === 'all' || c.getAttribute('data-ba-cat') === baFilter;
+    });
+    var per = baPerView();
+    var pagesN = Math.max(1, Math.ceil(baList.length / per));
+    if (baPage > pagesN - 1) baPage = pagesN - 1;
+    if (baPage < 0) baPage = 0;
+    baCards.forEach(function (c) { c.hidden = true; });
+    var from = baPage * per;
+    baList.slice(from, from + per).forEach(function (c) { c.hidden = false; });
+    if (baCount) baCount.textContent = baPad(baPage + 1) + ' / ' + baPad(pagesN);
+    if (baPrev) baPrev.disabled = baPage <= 0;
+    if (baNext) baNext.disabled = baPage >= pagesN - 1;
+  }
+  function setBaFilter(f) {
+    baFilter = f;
+    baPage = 0;
+    baTabs.forEach(function (t) {
+      var on = t.getAttribute('data-ba-filter') === f;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    baApplyFilter();
+    refreshFit(pages[current]);
+  }
+  baTabs.forEach(function (t) {
+    t.addEventListener('click', function () { setBaFilter(t.getAttribute('data-ba-filter')); });
+  });
+  if (baPrev) baPrev.addEventListener('click', function () { baPage -= 1; baApplyFilter(); });
+  if (baNext) baNext.addEventListener('click', function () { baPage += 1; baApplyFilter(); });
+  if (baGallery) baApplyFilter();
+
+  /* ---------- 무보정 전후 비교 모달 (#baModal · ‹ › · ← → 로 넘기기) ---------- */
   var baModal = document.getElementById('baModal');
   var baOpeners = Array.prototype.slice.call(document.querySelectorAll('[data-ba-open]'));
   var baClosers = Array.prototype.slice.call(document.querySelectorAll('[data-ba-close]'));
+  var baSteppers = Array.prototype.slice.call(document.querySelectorAll('[data-ba-step]'));
   var baOpen = false;
   var baReturnFocus = null;
+  var baIdx = 0;
 
-  function openBa(btn) {
-    if (!baModal || baOpen) return;
+  function showBa(i) {
+    if (!baList.length) return;
+    baIdx = (i + baList.length) % baList.length;
+    var btn = baList[baIdx];
     var img = document.getElementById('baModalImg');
     var title = document.getElementById('baModalTitle');
     var meta = document.getElementById('baModalMeta');
+    var cat = document.getElementById('baModalCat');
+    var cnt = document.getElementById('baModalCount');
     if (img) {
       img.src = btn.getAttribute('data-ba-img') || img.getAttribute('src');
       img.alt = btn.getAttribute('data-ba-alt') || img.getAttribute('alt');
     }
     if (title) title.textContent = btn.getAttribute('data-ba-title') || '';
     if (meta) meta.textContent = btn.getAttribute('data-ba-meta') || '';
+    if (cat) cat.textContent = btn.getAttribute('data-ba-cat-label') || '';
+    if (cnt) cnt.textContent = baPad(baIdx + 1) + ' / ' + baPad(baList.length);
+  }
+  function openBa(btn) {
+    if (!baModal || baOpen) return;
     baOpen = true;
     baReturnFocus = btn;
     baModal.hidden = false;
     document.body.classList.add('modal-open');
+    showBa(baList.indexOf(btn));
     var cbtn = baModal.querySelector('.ba-modal-close');
     if (cbtn) cbtn.focus({ preventScroll: true });
   }
@@ -188,11 +250,15 @@
     baReturnFocus = null;
     if (back) back.focus({ preventScroll: true });
   }
+  function stepBa(d) { if (baOpen) showBa(baIdx + d); }
   baOpeners.forEach(function (b) {
     b.addEventListener('click', function () { openBa(b); });
   });
   baClosers.forEach(function (b) {
     b.addEventListener('click', function () { closeBa(); });
+  });
+  baSteppers.forEach(function (b) {
+    b.addEventListener('click', function () { stepBa(parseInt(b.getAttribute('data-ba-step'), 10) || 0); });
   });
 
   /* ---------- 원장 프로필 모달 (#profileModal) ---------- */
@@ -229,16 +295,21 @@
     b.addEventListener('click', function () { closeProfile(); });
   });
 
-  /* ---------- 키보드: 페이지 넘김 없음 (Esc만) ---------- */
+  /* ---------- 키보드: 페이지 넘김 없음 (Esc 닫기 · 전후 비교 모달에서만 ← → 넘기기) ---------- */
   document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    if (profOpen) { closeProfile(); return; }
-    if (baOpen) { closeBa(); return; }
-    if (memOpen) { closeMem(); return; }
-    if (menuOpen) {
-      setMenu(false);
-      if (menuToggle) menuToggle.focus();
+    if (e.key === 'Escape') {
+      if (profOpen) { closeProfile(); return; }
+      if (baOpen) { closeBa(); return; }
+      if (memOpen) { closeMem(); return; }
+      if (menuOpen) {
+        setMenu(false);
+        if (menuToggle) menuToggle.focus();
+      }
+      return;
     }
+    if (!baOpen) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepBa(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stepBa(1); }
   });
 
   /* ---------- 모바일 메뉴 ---------- */
@@ -320,7 +391,7 @@
     init();
   }
   window.addEventListener('load', function () { pages.forEach(refreshFit); });
-  window.addEventListener('resize', function () { pages.forEach(refreshFit); });
+  window.addEventListener('resize', function () { pages.forEach(refreshFit); if (baGallery) baApplyFilter(); });
   if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
     document.fonts.ready.then(function () { pages.forEach(refreshFit); });
   }
