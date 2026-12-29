@@ -6,42 +6,42 @@
 /* ---------- Fonts (로컬 서브셋 WOFF2) ---------- */
 @font-face {
   font-family: 'Noto Serif KR';
-  src: url('../fonts/NotoSerifKR-Light.woff2') format('woff2');
+  src: url('../fonts/NotoSerifKR-Light.woff2?v=4') format('woff2');
   font-weight: 300; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif KR';
-  src: url('../fonts/NotoSerifKR-Regular.woff2') format('woff2');
+  src: url('../fonts/NotoSerifKR-Regular.woff2?v=4') format('woff2');
   font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif KR';
-  src: url('../fonts/NotoSerifKR-SemiBold.woff2') format('woff2');
+  src: url('../fonts/NotoSerifKR-SemiBold.woff2?v=4') format('woff2');
   font-weight: 600; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('../fonts/Pretendard-Regular.woff2') format('woff2');
+  src: url('../fonts/Pretendard-Regular.woff2?v=4') format('woff2');
   font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('../fonts/Pretendard-Medium.woff2') format('woff2');
+  src: url('../fonts/Pretendard-Medium.woff2?v=4') format('woff2');
   font-weight: 500; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('../fonts/Pretendard-SemiBold.woff2') format('woff2');
+  src: url('../fonts/Pretendard-SemiBold.woff2?v=4') format('woff2');
   font-weight: 600; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Cormorant';
-  src: url('../fonts/Cormorant-500.woff2') format('woff2');
+  src: url('../fonts/Cormorant-500.woff2?v=4') format('woff2');
   font-weight: 500; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Cormorant';
-  src: url('../fonts/Cormorant-600.woff2') format('woff2');
+  src: url('../fonts/Cormorant-600.woff2?v=4') format('woff2');
   font-weight: 600; font-style: normal; font-display: swap;
 }
 
