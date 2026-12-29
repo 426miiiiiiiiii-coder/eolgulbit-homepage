@@ -1,5 +1,7 @@
-/* 얼굴빛에스테틱 홈페이지 v6 — 메뉴 클릭 즉시 전환형 7페이지 + 무보정 전후 비교 3장 모달 · 회원 단가 비공개 (의존성 없음)
-   휠 · 스와이프 · 키보드 페이지 넘김 없음. 상단 메뉴 / 모바일 미니 탭 / 로고 클릭으로만 이동. */
+/* 얼굴빛에스테틱 홈페이지 v7 — 메뉴 클릭 즉시 전환형 7페이지
+   · 해시 라우터 (#home #brand #face #body #process #reviews #contact)
+   · 회원권 모달 · 무보정 전후 비교 모달 · 원장 프로필 모달 · 모바일 메뉴 · 카드 선택 칩
+   · 의존성 없음 · 휠/터치 스와이프/키보드 페이지 넘김 코드 0줄 */
 (function () {
   'use strict';
 
@@ -8,7 +10,8 @@
     event: 'home', top: 'home',
     program: 'face', membership: 'face',
     faq: 'reviews',
-    location: 'contact', footer: 'contact'
+    location: 'contact', footer: 'contact',
+    profile: 'brand'
   };
 
   var pages = PAGES.map(function (id) { return document.getElementById(id); });
@@ -64,10 +67,7 @@
     });
 
     var id = PAGES[idx];
-    var dark = id === 'process';
     document.body.setAttribute('data-page', id);
-    document.body.classList.toggle('on-dark', dark);
-    if (header) header.classList.toggle('is-dark', dark);
 
     navLinks.forEach(function (a) {
       var on = a.getAttribute('data-nav') === id;
@@ -94,6 +94,7 @@
     var raw = rawHash();
     var idx = pageIndexFromHash();
     var isMembership = raw === 'membership';
+    var isProfile = raw === 'profile';
     if (idx < 0) { idx = 0; }
     var canonical = '#' + PAGES[idx];
     if (window.location.hash !== canonical) {
@@ -104,6 +105,8 @@
     if (baOpen) closeBa();
     if (isMembership) openMem();
     else if (memOpen) closeMem();
+    if (isProfile) openProfile();
+    else if (profOpen) closeProfile();
   }
 
   window.addEventListener('hashchange', handleHash);
@@ -151,7 +154,7 @@
     b.addEventListener('click', function () { closeMem(); });
   });
 
-  /* ---------- 무보정 전후 비교 모달 (v5) ---------- */
+  /* ---------- 무보정 전후 비교 모달 ---------- */
   var baModal = document.getElementById('baModal');
   var baOpeners = Array.prototype.slice.call(document.querySelectorAll('[data-ba-open]'));
   var baClosers = Array.prototype.slice.call(document.querySelectorAll('[data-ba-close]'));
@@ -192,9 +195,44 @@
     b.addEventListener('click', function () { closeBa(); });
   });
 
+  /* ---------- 원장 프로필 모달 (#profileModal) ---------- */
+  var profileModal = document.getElementById('profileModal');
+  var profileOpeners = Array.prototype.slice.call(document.querySelectorAll('[data-profile-open]'));
+  var profileClosers = Array.prototype.slice.call(document.querySelectorAll('[data-profile-close]'));
+  var profOpen = false;
+  var profReturnFocus = null;
+
+  function openProfile() {
+    if (!profileModal || profOpen) return;
+    profOpen = true;
+    profileModal.hidden = false;
+    document.body.classList.add('modal-open');
+    var btn = profileModal.querySelector('.profile-modal-close');
+    if (btn) btn.focus({ preventScroll: true });
+  }
+  function closeProfile() {
+    if (!profileModal || !profOpen) return;
+    profOpen = false;
+    profileModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    var back = profReturnFocus && document.body.contains(profReturnFocus) ? profReturnFocus : null;
+    profReturnFocus = null;
+    if (back) back.focus({ preventScroll: true });
+  }
+  profileOpeners.forEach(function (b) {
+    b.addEventListener('click', function () {
+      profReturnFocus = b;
+      openProfile();
+    });
+  });
+  profileClosers.forEach(function (b) {
+    b.addEventListener('click', function () { closeProfile(); });
+  });
+
   /* ---------- 키보드: 페이지 넘김 없음 (Esc만) ---------- */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if (profOpen) { closeProfile(); return; }
     if (baOpen) { closeBa(); return; }
     if (memOpen) { closeMem(); return; }
     if (menuOpen) {
@@ -272,6 +310,7 @@
     }
     setActive(idx);
     if (raw === 'membership') openMem();
+    if (raw === 'profile') openProfile();
     pages.forEach(refreshFit);
   }
 
