@@ -20,7 +20,7 @@
 
   <link rel="preload" as="image" href="assets/img/banner_pc.jpg" media="(min-width: 821px)">
   <link rel="preload" as="image" href="assets/img/banner_mobile.jpg" media="(max-width: 820px)">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -67,10 +67,11 @@
       <nav class="main-nav" aria-label="주요 메뉴">
         <ul>
           <li><a href="#brand" data-nav="brand">브랜드</a></li>
-          <li><a href="#program" data-nav="program">프로그램</a></li>
+          <li><a href="#face" data-nav="face">얼굴빛</a></li>
+          <li><a href="#body" data-nav="body">체형빛</a></li>
           <li><a href="#process" data-nav="process">관리 기준</a></li>
-          <li><a href="#faq" data-nav="faq">FAQ</a></li>
-          <li><a href="#location" data-nav="location">오시는 길</a></li>
+          <li><a href="#reviews" data-nav="reviews">고객 후기</a></li>
+          <li><a href="#contact" data-nav="contact">문의하기</a></li>
         </ul>
       </nav>
 
@@ -83,15 +84,26 @@
     </div>
   </header>
 
+  <!-- ============ MOBILE MINI TABS (헤더 바로 아래 · 한 줄 메뉴 즉시 전환) ============ -->
+  <nav class="mini-tabs" id="miniTabs" aria-label="빠른 메뉴">
+    <a href="#brand" data-nav="brand">브랜드</a>
+    <a href="#face" data-nav="face">얼굴빛</a>
+    <a href="#body" data-nav="body">체형빛</a>
+    <a href="#process" data-nav="process">관리 기준</a>
+    <a href="#reviews" data-nav="reviews">고객 후기</a>
+    <a href="#contact" data-nav="contact">문의하기</a>
+  </nav>
+
   <!-- ============ MOBILE MENU ============ -->
   <div class="mobile-menu" id="mobileMenu" hidden>
     <nav aria-label="모바일 메뉴">
       <a href="#home"><span class="mm-num">01</span><span>HOME · 홈</span></a>
       <a href="#brand"><span class="mm-num">02</span><span>브랜드</span></a>
-      <a href="#program"><span class="mm-num">03</span><span>프로그램</span></a>
-      <a href="#process"><span class="mm-num">04</span><span>관리 기준</span></a>
-      <a href="#faq"><span class="mm-num">05</span><span>자주 묻는 질문</span></a>
-      <a href="#location"><span class="mm-num">06</span><span>오시는 길</span></a>
+      <a href="#face"><span class="mm-num">03</span><span>얼굴빛</span></a>
+      <a href="#body"><span class="mm-num">04</span><span>체형빛</span></a>
+      <a href="#process"><span class="mm-num">05</span><span>관리 기준</span></a>
+      <a href="#reviews"><span class="mm-num">06</span><span>고객 후기</span></a>
+      <a href="#contact"><span class="mm-num">07</span><span>문의하기</span></a>
     </nav>
     <div class="mm-foot">
       <a class="btn btn-primary btn-block" href="https://m.booking.naver.com/booking/13/bizes/1677944" target="_blank" rel="noopener">첫 방문 10,000원 할인 · 네이버 예약</a>
@@ -103,7 +115,7 @@
     </div>
   </div>
 
-  <!-- ============ DECK (한 화면씩 넘어가는 6페이지) ============ -->
+  <!-- ============ DECK (한 화면씩 · 메뉴 클릭 즉시 전환 7페이지) ============ -->
   <main class="deck" id="main">
 
     <!-- ============ PAGE 1 · HOME (첫 방문 이벤트 배너) ============ -->
@@ -118,12 +130,17 @@
               <img src="assets/img/banner_pc.jpg" alt="첫 방문 고객님께 10,000원 할인 — 전주 하가지구 얼굴빛에스테틱" width="1440" height="460" fetchpriority="high">
             </picture>
           </a>
+          <div class="home-mascots">
+            <img class="m-eori" src="assets/img/mascot_eori_smile.webp" alt="얼이 캐릭터가 웃으며 인사하는 모습" width="150" height="220">
+            <img class="m-gul" src="assets/img/mascot_gulbichi_hi.webp" alt="굴빛이 캐릭터가 손을 흔들며 인사하는 모습" width="168" height="220">
+            <p class="home-mascots-txt"><span>얼이</span> &amp; <span>굴빛이</span></p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============ PAGE 2 · ABOUT (브랜드 & 공간) ============ -->
-    <section class="page page-brand" id="brand" data-page="brand" data-label="ABOUT">
+    <section class="page page-brand" id="brand" data-page="brand" data-label="BRAND">
       <div class="page-scroll">
         <div class="wrap about-wrap">
           <div class="about-top">
@@ -135,6 +152,18 @@
             </div>
 
             <div class="principles">
+              <dl class="brand-stats" aria-label="누적 관리 기록">
+                <div class="stat">
+                  <dt>누적 1:1 관리</dt>
+                  <dd><strong>12,000</strong><span class="unit">회+</span></dd>
+                </div>
+                <div class="stat">
+                  <dt>누적 손끝 케어</dt>
+                  <dd><strong>18,000</strong><span class="unit">시간+</span></dd>
+                  <dd class="stat-sub">회당 평균 90분 기준</dd>
+                </div>
+              </dl>
+              <p class="stats-note">* 주 5일 · 하루 3명 · 연 50주 보수적 산정 기준</p>
               <div class="principle">
                 <div class="p-head"><span class="p-num">01</span><h3>그날의 컨디션</h3></div>
                 <p>같은 프로그램이라도 피부 상태와 체형, 그날의 컨디션에 따라 순서와 강도를 조정합니다.</p>
@@ -184,32 +213,19 @@
       </div>
     </section>
 
-    <!-- ============ PAGE 3 · PROGRAM (프로그램 & 회원권) ============ -->
-    <section class="page page-program" id="program" data-page="program" data-label="PROGRAM">
+    <!-- ============ PAGE 3 · FACE (얼굴빛 3종) ============ -->
+    <section class="page page-face" id="face" data-page="face" data-label="FACE">
       <div class="page-scroll">
         <div class="wrap prog-wrap">
           <div class="prog-head">
             <div>
-              <p class="eyebrow"><span class="num">03</span>PROGRAM · 프로그램</p>
-              <h2 class="h2">여섯 가지 관리</h2>
+              <p class="eyebrow"><span class="num">03</span>FACE · 얼굴빛</p>
+              <h2 class="h2">얼굴빛 3종</h2>
             </div>
-            <p class="lead">페이스 3종, 바디 3종. 모든 관리에 아로마가 함께합니다. 아래 가격은 비회원가이며, 회원권을 이용하시면 각 프로그램이 20,000원 낮은 회원가로 적용됩니다.</p>
+            <p class="lead">페이스 3종. 모든 관리에 아로마가 함께합니다. 아래 가격은 비회원가이며, 회원권을 이용하시면 각 프로그램이 20,000원 낮은 회원가로 적용됩니다.</p>
           </div>
 
-          <div class="prog-tabs" role="tablist" aria-label="프로그램 구분">
-            <button class="prog-tab is-active" id="tab-face" role="tab" type="button" aria-selected="true" aria-controls="panel-face" data-tab="face">
-              <span class="t-en" lang="en">FACE</span><span class="t-ko">얼굴빛 3종</span>
-            </button>
-            <button class="prog-tab" id="tab-body" role="tab" type="button" aria-selected="false" aria-controls="panel-body" data-tab="body" tabindex="-1">
-              <span class="t-en" lang="en">BODY</span><span class="t-ko">체형 3종</span>
-            </button>
-            <button class="prog-tab" id="tab-membership" role="tab" type="button" aria-selected="false" aria-controls="panel-membership" data-tab="membership" tabindex="-1">
-              <span class="t-en" lang="en">MEMBERSHIP</span><span class="t-ko">회원권 3종</span>
-            </button>
-          </div>
-
-          <!-- FACE -->
-          <div class="prog-panel is-active" id="panel-face" role="tabpanel" aria-labelledby="tab-face" data-panel="face">
+          <div class="prog-panel is-active" id="panel-face" data-panel="face">
             <div class="group-head">
               <span class="g-en" lang="en">FACE RITUAL</span>
               <h3>얼굴빛 <em>光彩</em></h3>
@@ -228,7 +244,7 @@
                 <p class="card-tag">피부의 시작을 바르게 정돈하다</p>
                 <p class="card-desc">아로마와 섬세한 수기 관리로 목과 어깨부터 얼굴까지 편안하게 돌봅니다. 그날의 피부 컨디션에 맞춘 제품 케어로 촉촉함과 윤기를 채우는 기본 페이스 리추얼입니다.</p>
                 <dl class="card-facts">
-                  <div><dt>이런 분께</dt><dd>세안 후 피부가 당기고 윤기가 없어 보이는 날</dd></div>
+                  <div><dt>이런 분께</dt><dd>클렌징 후 피부가 당기고 윤기가 없어 보이는 날</dd></div>
                   <div><dt>관리 과정</dt><dd>클렌징 · 아로마 터치 · 데콜테·얼굴 순환 · 맞춤 앰플 · 마무리 수기</dd></div>
                 </dl>
                 <div class="card-price">
@@ -269,15 +285,34 @@
             </div>
           </div>
 
-          <!-- BODY -->
-          <div class="prog-panel" id="panel-body" role="tabpanel" aria-labelledby="tab-body" data-panel="body" hidden>
+          <div class="mem-bar">
+            <p class="mem-bar-txt"><strong>선결제 차감제 회원권</strong><span>50 · 100 · 300만 원</span></p>
+            <button class="mem-bar-btn" type="button" data-mem-open aria-haspopup="dialog" aria-controls="memModal">회원권 보기 <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 4 · BODY (체형빛 3종) ============ -->
+    <section class="page page-body" id="body" data-page="body" data-label="BODY">
+      <div class="page-scroll">
+        <div class="wrap prog-wrap">
+          <div class="prog-head">
+            <div>
+              <p class="eyebrow"><span class="num">04</span>BODY · 체형빛</p>
+              <h2 class="h2">체형빛 3종</h2>
+            </div>
+            <p class="lead">바디 3종. 모든 관리에 아로마가 함께합니다. 아래 가격은 비회원가이며, 회원권을 이용하시면 각 프로그램이 20,000원 낮은 회원가로 적용됩니다.</p>
+          </div>
+
+          <div class="prog-panel is-active" id="panel-body" data-panel="body">
             <div class="group-head">
               <span class="g-en" lang="en">BODY RITUAL</span>
-              <h3>체형 <em>鮮</em></h3>
+              <h3>체형빛 <em>鮮</em></h3>
               <p class="g-desc">따뜻한 온열 솔트와 아로마, 섬세한 수기로 긴장된 몸을 세심하게 관리</p>
               <span class="g-range" lang="en">04 — 06</span>
             </div>
-            <div class="prog-switch" role="group" aria-label="체형 프로그램 선택">
+            <div class="prog-switch" role="group" aria-label="체형빛 프로그램 선택">
               <button type="button" class="is-active" aria-pressed="true">04 비움;강</button>
               <button type="button" aria-pressed="false">05 흐름;선</button>
               <button type="button" aria-pressed="false">06 온전;율</button>
@@ -330,61 +365,21 @@
             </div>
           </div>
 
-          <!-- MEMBERSHIP -->
-          <div class="prog-panel" id="panel-membership" role="tabpanel" aria-labelledby="tab-membership" data-panel="membership" hidden>
-            <div class="membership" id="membership">
-              <div class="mem-copy">
-                <p class="eyebrow">MEMBERSHIP · 회원권</p>
-                <h3>선결제 차감제 회원권</h3>
-                <p>충전한 금액에서 관리받은 만큼 차감되는 방식입니다. 모든 프로그램이 회원가로 적용되고, 가족·지인과 함께 사용할 수 있습니다.</p>
-                <p class="mem-note">“첫 방문 후 관리 만족도를 확인하고 회원권을 결정하셔도 됩니다.”</p>
-                <p class="mem-foot">회원권 없이도 모든 관리를 비회원가로 받으실 수 있습니다.</p>
-              </div>
-              <div class="mem-cards">
-                <div class="mem-card">
-                  <span class="m-tag" lang="en">50</span>
-                  <h4 class="m-title">50만원권</h4>
-                  <p class="m-price">500,000<small>원</small></p>
-                  <ul>
-                    <li>사용 금액 <b>500,000원</b></li>
-                    <li>유효기간 <b>결제일부터 6개월</b></li>
-                    <li>추가 적립 없음</li>
-                  </ul>
-                </div>
-                <div class="mem-card">
-                  <span class="m-tag" lang="en">100</span>
-                  <h4 class="m-title">100만원권</h4>
-                  <p class="m-price">1,050,000<small>원 충전</small></p>
-                  <ul>
-                    <li>결제 금액 <b>1,000,000원</b></li>
-                    <li>추가 적립 <b>+5% (50,000원)</b></li>
-                    <li>유효기간 <b>결제일부터 1년</b></li>
-                  </ul>
-                </div>
-                <div class="mem-card">
-                  <span class="m-tag" lang="en">300</span>
-                  <h4 class="m-title">300만원권</h4>
-                  <p class="m-price">3,300,000<small>원 충전</small></p>
-                  <ul>
-                    <li>결제 금액 <b>3,000,000원</b></li>
-                    <li>추가 적립 <b>+10% (300,000원)</b></li>
-                    <li>유효기간 <b>결제일부터 1년</b></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+          <div class="mem-bar">
+            <p class="mem-bar-txt"><strong>선결제 차감제 회원권 3종</strong><span>50 · 100 · 300만 원</span></p>
+            <button class="mem-bar-btn" type="button" data-mem-open aria-haspopup="dialog" aria-controls="memModal">회원권 보기 <span aria-hidden="true">→</span></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ PAGE 4 · PROCESS (관리 기준) ============ -->
+    <!-- ============ PAGE 5 · PROCESS (관리 기준) ============ -->
     <section class="page page-process" id="process" data-page="process" data-label="PROCESS">
       <div class="page-scroll">
         <div class="wrap process-wrap">
           <div class="proc-head">
             <div>
-              <p class="eyebrow"><span class="num">04</span>PROCESS · 관리 기준</p>
+              <p class="eyebrow"><span class="num">05</span>PROCESS · 관리 기준</p>
               <h2>관리 전, 이 네 가지를<br>먼저 챙깁니다.</h2>
             </div>
             <p class="lead">같은 관리도 누구에게는 맞고, 누구에게는 맞지 않습니다. 그래서 얼굴빛은 상담과 정밀 피부진단부터 시작합니다.</p>
@@ -409,108 +404,83 @@
             <li>
               <span class="step-num">04</span>
               <h3>홈케어 안내</h3>
-              <p>관리 후에도 이어질 수 있도록, 집에서의 세안·보습 순서와 주의사항을 간단히 안내해 드립니다.</p>
+              <p>관리 후에도 이어질 수 있도록, 집에서의 클렌징·보습 순서와 주의사항을 간단히 안내해 드립니다.</p>
             </li>
           </ol>
 
           <p class="process-note">얼굴빛에스테틱은 의료기관이 아니며, 모든 관리는 피부와 몸을 위한 미용 목적의 에스테틱 서비스입니다. 관리 효과는 개인의 피부 상태·생활 습관·홈케어 여부에 따라 차이가 있을 수 있습니다.</p>
+
+          <div class="proc-guide">
+            <img src="assets/img/mascot_gulbichi_guide.webp" alt="안내하는 굴빛이 캐릭터" width="168" height="220">
+            <p>궁금한 점은 <a href="#contact">문의하기</a>에서 편하게 물어보세요.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ PAGE 5 · FAQ ============ -->
-    <section class="page page-faq" id="faq" data-page="faq" data-label="FAQ">
+    <!-- ============ PAGE 6 · REVIEWS (고객 후기) ============ -->
+    <section class="page page-reviews" id="reviews" data-page="reviews" data-label="REVIEWS">
       <div class="page-scroll">
-        <div class="wrap faq-wrap">
-          <div class="faq-head">
+        <div class="wrap rev-wrap">
+          <div class="rev-head">
             <div>
-              <p class="eyebrow"><span class="num">05</span>FAQ · 자주 묻는 질문</p>
-              <h2 class="h2">궁금한 점을<br>먼저 정리했습니다.</h2>
+              <p class="eyebrow"><span class="num">06</span>REVIEWS · 고객 후기</p>
+              <h2 class="h2">고객님이 직접 남긴<br>진짜 후기입니다.</h2>
             </div>
-            <p class="lead">실제로 많이 물어보시는 질문입니다. 더 궁금한 점은 카카오톡 채널이나 전화로 편하게 물어보세요.</p>
+            <p class="lead">얼굴빛에스테틱의 후기는 네이버 플레이스 방문자 리뷰와 네이버 블로그에 실제 방문 고객님이 남겨 주신 글뿐입니다. 아래 버튼으로 바로 확인하실 수 있습니다.</p>
           </div>
 
-          <div class="faq-cols">
-            <div class="faq-col">
-              <p class="col-label"><span lang="en">Q&amp;A</span>자주 묻는 질문</p>
-              <div class="faq-grid faq-grid-open">
-                <article class="faq-item">
-                  <p class="faq-q"><span class="q-mark" lang="en">Q</span><span>얼굴 관리할 때 크림을 쓰나요, 젤을 쓰나요?</span></p>
-                  <p class="faq-a"><span class="a-mark" lang="en">A</span><span>기본적으로 수분크림에 아로마를 섞어 진행하고, 크림이 맞지 않으신 분께는 젤로 바꿔 드립니다.</span></p>
-                </article>
-                <article class="faq-item">
-                  <p class="faq-q"><span class="q-mark" lang="en">Q</span><span>데콜테는 어디까지 들어가나요?</span></p>
-                  <p class="faq-a"><span class="a-mark" lang="en">A</span><span>속옷 라인까지 꼼꼼하게 들어갑니다.</span></p>
-                </article>
-                <article class="faq-item">
-                  <p class="faq-q"><span class="q-mark" lang="en">Q</span><span>벨벳마스크도 있나요? 마무리 팩은 어떤 걸 쓰나요?</span></p>
-                  <p class="faq-a"><span class="a-mark" lang="en">A</span><span>벨벳마스크는 추가요금 부담이 커서 따로 두지 않습니다. 대신 고무팩 자체보다 아래에 까는 베이스가 중요하기 때문에 좋은 베이스를 깔아 드리고, 등급 높은 시트팩으로 추가요금 없이 마무리해 드립니다.</span></p>
-                </article>
+          <div class="rev-body">
+            <div class="rev-counts">
+              <div class="rev-count">
+                <span class="rc-label">네이버 플레이스 방문자 리뷰</span>
+                <p class="rc-num"><strong>15</strong><span>건</span></p>
+              </div>
+              <div class="rev-count">
+                <span class="rc-label">네이버 블로그 리뷰</span>
+                <p class="rc-num"><strong>37</strong><span>건</span></p>
+              </div>
+              <div class="rev-count rev-count-total">
+                <span class="rc-label">지금까지 등록된 후기</span>
+                <p class="rc-num"><strong>52</strong><span>건</span></p>
               </div>
             </div>
 
-            <div class="faq-col">
-              <p class="col-label"><span lang="en">INFO</span>예약 · 취소 · 주차 안내</p>
-              <div class="accordion">
-                <article class="faq-item acc-item">
-                  <h3 class="acc-h">
-                    <button class="acc-btn" id="accBtn1" type="button" aria-expanded="false" aria-controls="accPanel1">
-                      <span class="q-mark" lang="en">Q</span>
-                      <span class="acc-q">예약은 어떻게 하나요?</span>
-                      <span class="acc-ico" aria-hidden="true"></span>
-                    </button>
-                  </h3>
-                  <div class="acc-panel" id="accPanel1" role="region" aria-labelledby="accBtn1" hidden>
-                    <p class="faq-a"><span class="a-mark" lang="en">A</span><span>100% 사전 예약제로 운영합니다. 네이버 예약, 카카오톡 채널, 전화(010-7275-4649)로 예약하실 수 있습니다.</span></p>
-                  </div>
-                </article>
-                <article class="faq-item acc-item">
-                  <h3 class="acc-h">
-                    <button class="acc-btn" id="accBtn2" type="button" aria-expanded="false" aria-controls="accPanel2">
-                      <span class="q-mark" lang="en">Q</span>
-                      <span class="acc-q">취소·변경과 노쇼 기준은 어떻게 되나요?</span>
-                      <span class="acc-ico" aria-hidden="true"></span>
-                    </button>
-                  </h3>
-                  <div class="acc-panel" id="accPanel2" role="region" aria-labelledby="accBtn2" hidden>
-                    <p class="faq-a"><span class="a-mark" lang="en">A</span><span>예약일 전 영업시간 내 취소·변경은 차감이 없습니다. <strong>당일 취소·당일 변경 1회 20,000원 · 노쇼 기본관리 1회 차감</strong>입니다. 취소·변경은 평일 21:00, 토요일 18:00까지 접수된 경우를 기준으로 합니다.</span></p>
-                  </div>
-                </article>
-                <article class="faq-item acc-item">
-                  <h3 class="acc-h">
-                    <button class="acc-btn" id="accBtn3" type="button" aria-expanded="false" aria-controls="accPanel3">
-                      <span class="q-mark" lang="en">Q</span>
-                      <span class="acc-q">주차는 어디에 하나요?</span>
-                      <span class="acc-ico" aria-hidden="true"></span>
-                    </button>
-                  </h3>
-                  <div class="acc-panel" id="accPanel3" role="region" aria-labelledby="accBtn3" hidden>
-                    <p class="faq-a"><span class="a-mark" lang="en">A</span><span>매장 <strong>입구 뒤 공영주차장</strong>을 이용하시면 됩니다.</span></p>
-                  </div>
-                </article>
-              </div>
+            <div class="rev-links">
+              <a class="rev-link rev-link-place" href="https://map.naver.com/p/entry/place/2087122632" target="_blank" rel="noopener">
+                <span class="rl-en" lang="en">NAVER PLACE</span>
+                <span class="rl-title">네이버 플레이스 리뷰 보기</span>
+                <span class="rl-desc">방문자 리뷰 15건 · 영업시간 · 예약 정보</span>
+                <span class="rl-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="rev-link" href="https://blog.naver.com/eolgulbit_aesthetic" target="_blank" rel="noopener">
+                <span class="rl-en" lang="en">NAVER BLOG</span>
+                <span class="rl-title">네이버 블로그 후기 보기</span>
+                <span class="rl-desc">블로그 리뷰 37건 · 관리 기록</span>
+                <span class="rl-arrow" aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
 
-          <div class="faq-contact">
-            <p class="faq-contact-label"><span lang="en">CONTACT</span>더 궁금한 점은 편하게 문의하세요</p>
-            <div class="faq-contact-actions">
-              <a class="btn btn-primary btn-sm" href="https://pf.kakao.com/_aChDX" target="_blank" rel="noopener">카카오톡 채널</a>
-              <a class="btn btn-line btn-sm" href="tel:010-7275-4649">전화 010-7275-4649</a>
-              <a class="btn btn-gold btn-sm" href="https://m.booking.naver.com/booking/13/bizes/1677944" target="_blank" rel="noopener">네이버 예약</a>
+          <div class="rev-foot">
+            <div class="rev-mascots">
+              <img src="assets/img/mascot_eori_aha.webp" alt="감탄하는 얼이 캐릭터" width="148" height="220">
+              <img src="assets/img/mascot_gulbichi_cheer.webp" alt="박수 치는 굴빛이 캐릭터" width="150" height="220">
+              <p class="rev-mascots-txt"><span>얼이</span> &amp; <span>굴빛이</span></p>
             </div>
+            <p class="rev-note">예약·취소·주차에 대해 궁금한 점은 <a href="#contact">문의하기</a>에서 확인하실 수 있습니다.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ PAGE 6 · LOCATION (+ 슬림 푸터) ============ -->
-    <section class="page page-location" id="location" data-page="location" data-label="LOCATION">
+    <!-- ============ PAGE 7 · CONTACT (문의하기 + 슬림 푸터) ============ -->
+    <section class="page page-contact" id="contact" data-page="contact" data-label="CONTACT">
       <div class="page-scroll">
         <div class="wrap loc-wrap">
           <div class="loc-head">
             <div>
-              <p class="eyebrow"><span class="num">06</span>LOCATION · 오시는 길</p>
+              <p class="eyebrow"><span class="num">07</span>CONTACT · 문의하기</p>
               <h2 class="h2">전주 하가지구, <br class="br-m">하가더루벤스 아파트 맞은편</h2>
             </div>
             <p class="lead">처음 오시는 길도 헤매지 않도록, 약도와 주차 안내를 함께 정리했습니다.</p>
@@ -544,9 +514,13 @@
             </dl>
 
             <div class="loc-actions">
+              <a class="btn btn-gold" href="https://pf.kakao.com/_aChDX" target="_blank" rel="noopener">카카오톡 문의</a>
               <a class="btn btn-primary" href="https://m.booking.naver.com/booking/13/bizes/1677944" target="_blank" rel="noopener">네이버 예약 <span class="btn-arrow" aria-hidden="true">→</span></a>
-              <a class="btn btn-gold" href="https://pf.kakao.com/_aChDX" target="_blank" rel="noopener">카카오톡 채널</a>
-              <a class="btn btn-line" href="tel:010-7275-4649">전화하기</a>
+              <a class="btn btn-line" href="tel:010-7275-4649">전화 문의</a>
+              <span class="loc-mascots" aria-hidden="true">
+                <img src="assets/img/mascot_gulbichi_gentle.webp" alt="" width="166" height="220">
+                <img src="assets/img/mascot_eori_follow.webp" alt="" width="147" height="220">
+              </span>
             </div>
 
             <div class="loc-extra">
@@ -607,25 +581,55 @@
     </section>
   </main>
 
-  <!-- ============ PAGER (우측 도트 인디케이터 / 모바일 하단 독) ============ -->
-  <nav class="pager" id="pager" aria-label="페이지 이동">
-    <ol class="pager-dots">
-      <li><a href="#home" data-goto="home" class="is-active" aria-current="page" aria-label="01 HOME"><span class="dot"></span><span class="lbl" lang="en">HOME</span></a></li>
-      <li><a href="#brand" data-goto="brand" aria-label="02 ABOUT"><span class="dot"></span><span class="lbl" lang="en">ABOUT</span></a></li>
-      <li><a href="#program" data-goto="program" aria-label="03 PROGRAM"><span class="dot"></span><span class="lbl" lang="en">PROGRAM</span></a></li>
-      <li><a href="#process" data-goto="process" aria-label="04 PROCESS"><span class="dot"></span><span class="lbl" lang="en">PROCESS</span></a></li>
-      <li><a href="#faq" data-goto="faq" aria-label="05 FAQ"><span class="dot"></span><span class="lbl" lang="en">FAQ</span></a></li>
-      <li><a href="#location" data-goto="location" aria-label="06 LOCATION"><span class="dot"></span><span class="lbl" lang="en">LOCATION</span></a></li>
-    </ol>
-    <div class="pager-meta">
-      <p class="pager-count" aria-live="polite"><strong id="pgCur">01</strong><span>/ <span id="pgTot">06</span></span></p>
-      <div class="pager-arrows">
-        <button class="pg-btn" id="pgPrev" type="button" aria-label="이전 페이지" disabled>↑</button>
-        <button class="pg-btn" id="pgNext" type="button" aria-label="다음 페이지">↓</button>
+  <!-- ============ MEMBERSHIP MODAL (회원권 보기) ============ -->
+  <div class="mem-modal" id="memModal" hidden>
+    <div class="mem-modal-backdrop" data-mem-close></div>
+    <div class="mem-modal-panel" role="dialog" aria-modal="true" aria-labelledby="memModalTitle">
+      <button class="mem-modal-close" type="button" data-mem-close aria-label="회원권 안내 닫기"><span aria-hidden="true">×</span></button>
+      <div class="membership" id="membership">
+        <div class="mem-copy">
+          <p class="eyebrow">MEMBERSHIP · 회원권</p>
+          <h3 id="memModalTitle">선결제 차감제 회원권</h3>
+          <p>충전한 금액에서 관리받은 만큼 차감되는 방식입니다. 모든 프로그램이 회원가로 적용되고, 가족·지인과 함께 사용할 수 있습니다.</p>
+          <p class="mem-note">“첫 방문 후 관리 만족도를 확인하고 회원권을 결정하셔도 됩니다.”</p>
+          <p class="mem-foot">회원권 없이도 모든 관리를 비회원가로 받으실 수 있습니다.</p>
+        </div>
+        <div class="mem-cards">
+          <div class="mem-card">
+            <span class="m-tag" lang="en">50</span>
+            <h4 class="m-title">50만원권</h4>
+            <p class="m-price">500,000<small>원</small></p>
+            <ul>
+              <li>사용 금액 <b>500,000원</b></li>
+              <li>유효기간 <b>결제일부터 6개월</b></li>
+              <li>추가 적립 없음</li>
+            </ul>
+          </div>
+          <div class="mem-card">
+            <span class="m-tag" lang="en">100</span>
+            <h4 class="m-title">100만원권</h4>
+            <p class="m-price">1,050,000<small>원 충전</small></p>
+            <ul>
+              <li>결제 금액 <b>1,000,000원</b></li>
+              <li>추가 적립 <b>+5% (50,000원)</b></li>
+              <li>유효기간 <b>결제일부터 1년</b></li>
+            </ul>
+          </div>
+          <div class="mem-card">
+            <span class="m-tag" lang="en">300</span>
+            <h4 class="m-title">300만원권</h4>
+            <p class="m-price">3,300,000<small>원 충전</small></p>
+            <ul>
+              <li>결제 금액 <b>3,000,000원</b></li>
+              <li>추가 적립 <b>+10% (300,000원)</b></li>
+              <li>유효기간 <b>결제일부터 1년</b></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
-  </nav>
+  </div>
 
-  <script src="assets/js/main.js?v=2"></script>
+  <script src="assets/js/main.js?v=3"></script>
 </body>
 </html>
