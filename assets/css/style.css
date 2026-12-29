@@ -6,42 +6,42 @@
 /* ---------- Fonts (로컬 서브셋 WOFF2) ---------- */
 @font-face {
   font-family: 'Noto Serif KR';
-  src: url('../fonts/NotoSerifKR-Light.woff2?v=5') format('woff2');
+  src: url('../fonts/NotoSerifKR-Light.woff2?v=6') format('woff2');
   font-weight: 300; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif KR';
-  src: url('../fonts/NotoSerifKR-Regular.woff2?v=5') format('woff2');
+  src: url('../fonts/NotoSerifKR-Regular.woff2?v=6') format('woff2');
   font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif KR';
-  src: url('../fonts/NotoSerifKR-SemiBold.woff2?v=5') format('woff2');
+  src: url('../fonts/NotoSerifKR-SemiBold.woff2?v=6') format('woff2');
   font-weight: 600; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('../fonts/Pretendard-Regular.woff2?v=5') format('woff2');
+  src: url('../fonts/Pretendard-Regular.woff2?v=6') format('woff2');
   font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('../fonts/Pretendard-Medium.woff2?v=5') format('woff2');
+  src: url('../fonts/Pretendard-Medium.woff2?v=6') format('woff2');
   font-weight: 500; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('../fonts/Pretendard-SemiBold.woff2?v=5') format('woff2');
+  src: url('../fonts/Pretendard-SemiBold.woff2?v=6') format('woff2');
   font-weight: 600; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Cormorant';
-  src: url('../fonts/Cormorant-500.woff2?v=5') format('woff2');
+  src: url('../fonts/Cormorant-500.woff2?v=6') format('woff2');
   font-weight: 500; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Cormorant';
-  src: url('../fonts/Cormorant-600.woff2?v=5') format('woff2');
+  src: url('../fonts/Cormorant-600.woff2?v=6') format('woff2');
   font-weight: 600; font-style: normal; font-display: swap;
 }
 
@@ -560,16 +560,12 @@ body::after {
 .card-facts dt { font-size: 10.5px; font-weight: 600; letter-spacing: .05em; color: var(--burgundy); white-space: nowrap; padding-top: 2px; }
 .card-facts dd { font-size: 12.4px; line-height: 1.68; color: var(--muted); word-break: keep-all; }
 .card-price {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+  display: flex; align-items: flex-end; justify-content: flex-start; gap: 8px;
   margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
 }
 .card-price span { display: block; font-size: 10px; font-weight: 600; letter-spacing: .12em; color: var(--muted); margin-bottom: 4px; }
 .card-price strong { font-family: var(--latin); font-weight: 600; font-size: clamp(22px, 2vw, 29px); line-height: 1; letter-spacing: .01em; color: var(--charcoal); }
 .card-price small { font-family: var(--sans); font-weight: 500; font-size: 10.5px; margin-left: 2px; color: var(--muted); }
-.price-member { text-align: right; }
-.price-member span { color: var(--gold-deep); }
-.price-member strong { color: var(--burgundy); }
-.price-member em { display: block; margin-top: 4px; font-style: normal; font-size: 10px; letter-spacing: .03em; color: var(--gold-deep); }
 
 /* ---------- Membership ---------- */
 .membership {
@@ -583,6 +579,10 @@ body::after {
   font-size: clamp(25px, 2.5vw, 36px); letter-spacing: -.02em; color: var(--burgundy);
 }
 .mem-copy > p { font-size: 14px; line-height: 1.82; color: var(--muted); max-width: 440px; word-break: keep-all; }
+.mem-copy .mem-ask {
+  margin-top: 12px; padding-left: 16px; border-left: 2px solid var(--gold);
+  font-family: var(--serif); font-weight: 600; font-size: 16.5px; line-height: 1.55; color: var(--burgundy); word-break: keep-all;
+}
 .mem-copy .mem-note {
   margin-top: 18px; padding-left: 16px; border-left: 1px solid var(--gold);
   font-family: var(--serif); font-size: 14.5px; color: var(--burgundy);
@@ -599,8 +599,6 @@ body::after {
   color: rgba(184, 150, 88, .2); letter-spacing: -.02em;
 }
 .m-title { font-family: var(--serif); font-weight: 400; font-size: 19.5px; color: var(--burgundy); }
-.m-price { margin-top: 12px; font-family: var(--latin); font-weight: 600; font-size: clamp(23px, 2.1vw, 31px); line-height: 1; color: var(--charcoal); }
-.m-price small { font-family: var(--sans); font-weight: 500; font-size: 10.5px; color: var(--muted); margin-left: 3px; }
 .mem-card ul { list-style: none; margin-top: 16px; padding-top: 4px; border-top: 1px dashed rgba(91, 25, 36, .16); }
 .mem-card li { padding: 7px 0; font-size: 12.2px; line-height: 1.55; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
 .mem-card li b { color: var(--charcoal); font-weight: 600; text-align: right; }
@@ -1103,27 +1101,25 @@ body::after {
   .card-price span { font-size: 9px; margin-bottom: 2px; }
   .card-price strong { font-size: 20px; }
   .card-price small { font-size: 9.5px; }
-  .price-member em { font-size: 9px; margin-top: 2px; }
 
   .membership { grid-template-columns: 1fr; gap: 9px; padding-top: 0; }
   .mem-copy .eyebrow { font-size: 9.5px; gap: 9px; letter-spacing: .22em; }
   .mem-copy .eyebrow::before { width: 18px; flex-basis: 18px; }
   .mem-copy h3 { margin: 6px 0 4px; font-size: 19px; }
   .mem-copy > p { font-size: 11px; line-height: 1.55; }
+  .mem-copy .mem-ask { margin-top: 6px; padding-left: 10px; font-size: 12.5px; line-height: 1.45; }
   .mem-copy .mem-note { margin-top: 6px; padding-left: 10px; font-size: 11px; line-height: 1.45; }
   .mem-copy .mem-foot { margin-top: 3px; font-size: 10px; }
   .mem-cards { grid-template-columns: 1fr; gap: 6px; }
   .mem-card {
-    display: grid; grid-template-columns: 104px 1fr; grid-template-rows: auto auto;
+    display: grid; grid-template-columns: 104px 1fr; grid-template-rows: auto;
     column-gap: 10px; align-items: center;
     padding: 8px 12px;
   }
   .mem-card .m-tag { display: none; }
   .m-title { grid-column: 1; grid-row: 1; font-size: 14.5px; }
-  .m-price { grid-column: 1; grid-row: 2; margin-top: 1px; font-size: 17px; white-space: nowrap; }
-  .m-price small { font-size: 8.5px; margin-left: 2px; }
   .mem-card ul {
-    grid-column: 2; grid-row: 1 / 3; margin-top: 0; padding: 0 0 0 10px;
+    grid-column: 2; grid-row: 1; margin-top: 0; padding: 0 0 0 10px;
     border-top: 0; border-left: 1px dashed rgba(91, 25, 36, .16);
   }
   .mem-card li { padding: 1px 0; font-size: 10.2px; line-height: 1.45; }
