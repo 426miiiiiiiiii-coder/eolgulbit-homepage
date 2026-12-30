@@ -1,6 +1,6 @@
-/* 얼굴빛에스테틱 홈페이지 v9 — 메뉴 클릭 즉시 전환형 7페이지 (여백·글자 다이어트)
+/* 얼굴빛에스테틱 홈페이지 v14 — 메뉴 클릭 즉시 전환형 7페이지 (여백·글자 다이어트)
    · 해시 라우터 (#home #brand #face #body #process #reviews #contact)
-   · 회원권 모달 · D-1 무보정 전후 비교 갤러리(카테고리 탭·페이저·확대 모달 ‹ › ← →) · 원장 프로필 모달
+   · 회원권 모달 · D-1 무보정 전후 비교 갤러리(카테고리 탭·페이저·확대 모달 ‹ › ← →) · 원장 프로필 모달 · 홈케어 릴스 모달(#reelModal)
    · 모바일 메뉴 · 카드 선택 칩 · 의존성 없음 · 휠/터치 스와이프/키보드 페이지 넘김 코드 0줄 */
 (function () {
   'use strict';
@@ -103,6 +103,7 @@
     }
     if (idx !== current) setActive(idx);
     if (baOpen) closeBa();
+    if (reelOpen) closeReel();
     if (isMembership) openMem();
     else if (memOpen) closeMem();
     if (isProfile) openProfile();
@@ -295,9 +296,54 @@
     b.addEventListener('click', function () { closeProfile(); });
   });
 
+  /* ---------- v14: 홈케어 릴스 모달 (#reelModal · 열 때 재생 시도 · 닫을 때 pause + 0초) ---------- */
+  var reelModal = document.getElementById('reelModal');
+  var reelVideo = document.getElementById('reelVideo');
+  var reelOpeners = Array.prototype.slice.call(document.querySelectorAll('[data-reel-open]'));
+  var reelClosers = Array.prototype.slice.call(document.querySelectorAll('[data-reel-close]'));
+  var reelOpen = false;
+  var reelReturnFocus = null;
+
+  function openReel() {
+    if (!reelModal || reelOpen) return;
+    reelOpen = true;
+    reelModal.hidden = false;
+    document.body.classList.add('modal-open');
+    var btn = reelModal.querySelector('.reel-modal-close');
+    if (btn) btn.focus({ preventScroll: true });
+    if (reelVideo) {
+      try { reelVideo.currentTime = 0; } catch (err) { /* noop */ }
+      var pr = reelVideo.play();
+      if (pr && typeof pr.catch === 'function') { pr.catch(function () { /* 정책상 막히면 컨트롤로 재생 */ }); }
+    }
+  }
+  function closeReel() {
+    if (!reelModal || !reelOpen) return;
+    reelOpen = false;
+    reelModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (reelVideo) {
+      try { reelVideo.pause(); } catch (err) { /* noop */ }
+      try { reelVideo.currentTime = 0; } catch (err) { /* noop */ }
+    }
+    var back = reelReturnFocus && document.body.contains(reelReturnFocus) ? reelReturnFocus : null;
+    reelReturnFocus = null;
+    if (back) back.focus({ preventScroll: true });
+  }
+  reelOpeners.forEach(function (b) {
+    b.addEventListener('click', function () {
+      reelReturnFocus = b;
+      openReel();
+    });
+  });
+  reelClosers.forEach(function (b) {
+    b.addEventListener('click', function () { closeReel(); });
+  });
+
   /* ---------- 키보드: 페이지 넘김 없음 (Esc 닫기 · 전후 비교 모달에서만 ← → 넘기기) ---------- */
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
+      if (reelOpen) { closeReel(); return; }
       if (profOpen) { closeProfile(); return; }
       if (baOpen) { closeBa(); return; }
       if (memOpen) { closeMem(); return; }

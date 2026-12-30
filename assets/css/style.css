@@ -7,27 +7,27 @@
 /* ---------- Fonts (Pretendard 로컬 서브셋 WOFF2) ---------- */
 @font-face {
   font-family: 'Pretendard';
-  src: url('../fonts/Pretendard-Light.woff2?v=13') format('woff2');
+  src: url('../fonts/Pretendard-Light.woff2?v=14') format('woff2');
   font-weight: 300; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('../fonts/Pretendard-Regular.woff2?v=13') format('woff2');
+  src: url('../fonts/Pretendard-Regular.woff2?v=14') format('woff2');
   font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('../fonts/Pretendard-Medium.woff2?v=13') format('woff2');
+  src: url('../fonts/Pretendard-Medium.woff2?v=14') format('woff2');
   font-weight: 500; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('../fonts/Pretendard-SemiBold.woff2?v=13') format('woff2');
+  src: url('../fonts/Pretendard-SemiBold.woff2?v=14') format('woff2');
   font-weight: 600; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Pretendard';
-  src: url('../fonts/Pretendard-Bold.woff2?v=13') format('woff2');
+  src: url('../fonts/Pretendard-Bold.woff2?v=14') format('woff2');
   font-weight: 700; font-style: normal; font-display: swap;
 }
 
@@ -604,6 +604,29 @@ body.menu-open .menu-toggle span { background: var(--navy); }
 .proc-guide a { color: var(--burgundy); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(91, 25, 36, .35); padding-bottom: 1px; }
 .proc-guide a:hover { color: var(--navy); border-color: var(--navy); }
 
+/* v14: 홈케어 릴스 보기 버튼 (04 홈케어 안내 오른쪽 · 모바일은 본문 아래 줄) */
+.steps li:last-child { grid-template-columns: 58px minmax(0, 1fr) auto; }
+.reel-btn {
+  display: inline-flex; align-items: center; gap: 7px; align-self: center; justify-self: end;
+  height: 36px; padding: 0 15px 0 7px;
+  border: 1px solid rgba(91, 25, 36, .28); border-radius: 999px;
+  background: #fff; color: var(--burgundy);
+  font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: -.01em; line-height: 1;
+  white-space: nowrap; cursor: pointer;
+  transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.reel-btn:hover { background: var(--burgundy); border-color: var(--burgundy); color: #fff; box-shadow: 0 14px 26px -18px rgba(91, 25, 36, .6); }
+.reel-btn-ico {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--burgundy); color: #fff;
+  transition: background .3s var(--ease), color .3s var(--ease);
+}
+.reel-btn-ico svg { display: block; margin-left: 1px; }
+.reel-btn:hover .reel-btn-ico { background: #fff; color: var(--burgundy); }
+.reel-btn-arrow { font-size: 12.5px; font-weight: 500; line-height: 1; transition: transform .3s var(--ease); }
+.reel-btn:hover .reel-btn-arrow { transform: translateX(2px); }
+
 /* =========================================================
    PAGE 6 · REVIEWS — 고객 후기 + 무보정 전후 비교
    ========================================================= */
@@ -846,6 +869,39 @@ body.menu-open .menu-toggle span { background: var(--navy); }
   font-size: 19px; line-height: 1; color: var(--navy); cursor: pointer;
 }
 .profile-modal-close:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* =========================================================
+   REEL MODAL (셀프 케어 노트 · 홈케어 릴스)
+   ========================================================= */
+.reel-modal { position: fixed; inset: 0; z-index: 230; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.reel-modal[hidden] { display: none; }
+.reel-modal-backdrop { position: absolute; inset: 0; background: rgba(10, 12, 18, .66); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.reel-modal-panel {
+  position: relative; display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px);
+  width: min(840px, 100%); max-height: 92vh;
+  background: #fff; border-radius: 24px;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .5);
+  padding: clamp(14px, 1.8vw, 20px);
+  animation: pageIn .12s ease-out both;
+}
+.reel-modal-figure { flex: 0 0 auto; margin: 0; }
+.reel-modal-figure video { display: block; height: min(78vh, 720px); width: auto; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; background: #0E1016; object-fit: contain; }
+.reel-modal-cap { min-width: 0; flex: 1 1 auto; padding-right: 42px; }
+.reel-modal-en { font-size: 9.5px; font-weight: 700; letter-spacing: .22em; color: var(--muted); }
+.reel-modal-cap h3 { margin-top: 6px; font-size: clamp(21px, 2.1vw, 28px); font-weight: 700; letter-spacing: -.03em; line-height: 1.24; color: var(--navy); word-break: keep-all; }
+.reel-modal-sub { margin-top: 9px; font-size: 12.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+.reel-modal-link { margin-top: 22px; padding-top: 15px; border-top: 1px solid var(--line); }
+.reel-modal-link a { display: inline-flex; align-items: center; gap: 6px; padding-bottom: 2px; border-bottom: 1px solid rgba(91, 25, 36, .3); font-size: 11.5px; font-weight: 600; color: var(--burgundy); text-decoration: none; transition: color .3s, border-color .3s; }
+.reel-modal-link a span { transition: transform .3s var(--ease); }
+.reel-modal-link a:hover { color: var(--navy); border-color: var(--navy); }
+.reel-modal-link a:hover span { transform: translateX(2px); }
+.reel-modal-close {
+  position: absolute; right: 12px; top: 12px; z-index: 3; width: 36px; height: 36px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-2); border-radius: 50%; background: #fff;
+  font-size: 18px; line-height: 1; color: var(--navy); cursor: pointer;
+}
+.reel-modal-close:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
 
 /* =========================================================
    RESPONSIVE — 태블릿 (≤ 1023px)
@@ -1099,6 +1155,10 @@ body.menu-open .menu-toggle span { background: var(--navy); }
   .process-note { margin-top: 10px; padding-top: 8px; font-size: 9px; line-height: 1.46; }
   .proc-guide { margin-top: 8px; }
   .proc-guide p { font-size: 10px; }
+  .steps li:last-child { grid-template-columns: 34px minmax(0, 1fr); }
+  .reel-btn { grid-column: 2; justify-self: start; align-self: start; margin-top: 7px; height: 30px; padding: 0 13px 0 5px; gap: 6px; font-size: 10.6px; }
+  .reel-btn-ico { width: 19px; height: 19px; }
+  .reel-btn-arrow { font-size: 11px; }
 
   /* REVIEWS — v8 D-1 갤러리 (모바일 2장 · 탭 5종 한 줄 · 하단 ‹ 카운터 ›) */
   .rev-wrap { padding-top: 8px; padding-bottom: 0; height: auto; justify-content: flex-start; }
@@ -1211,6 +1271,16 @@ body.menu-open .menu-toggle span { background: var(--navy); }
   .profile-modal-body { padding: 10px 12px 16px; }
   .profile-modal-body img { width: 760px; max-width: none; border-radius: 8px; }
   .profile-modal-close { right: 8px; top: 8px; width: 32px; height: 32px; font-size: 16px; }
+  .reel-modal { padding: 12px; }
+  .reel-modal-panel { flex-direction: column; align-items: stretch; gap: 10px; width: 100%; max-height: 94vh; padding: 12px; border-radius: 18px; }
+  .reel-modal-figure { display: flex; justify-content: center; }
+  .reel-modal-figure video { height: min(58vh, 540px); max-width: 100%; border-radius: 10px; }
+  .reel-modal-cap { padding-right: 0; }
+  .reel-modal-cap h3 { margin-top: 3px; font-size: 18px; }
+  .reel-modal-sub { margin-top: 4px; font-size: 10.8px; }
+  .reel-modal-link { margin-top: 10px; padding-top: 9px; }
+  .reel-modal-link a { font-size: 10.5px; }
+  .reel-modal-close { right: 8px; top: 8px; width: 32px; height: 32px; font-size: 16px; }
 }
 
 /* =========================================================
