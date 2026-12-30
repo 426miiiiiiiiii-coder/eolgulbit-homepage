@@ -1,15 +1,15 @@
-/* 얼굴빛에스테틱 홈페이지 v14 — 메뉴 클릭 즉시 전환형 7페이지 (여백·글자 다이어트)
-   · 해시 라우터 (#home #brand #face #body #process #reviews #contact)
+/* 얼굴빛에스테틱 홈페이지 v15 — 메뉴 클릭 즉시 전환형 8페이지 (홈케어 전용 탭 신설)
+   · 해시 라우터 (#home #brand #face #body #process #reviews #homecare #contact)
    · 회원권 모달 · D-1 무보정 전후 비교 갤러리(카테고리 탭·페이저·확대 모달 ‹ › ← →) · 원장 프로필 모달 · 홈케어 릴스 모달(#reelModal)
    · 모바일 메뉴 · 카드 선택 칩 · 의존성 없음 · 휠/터치 스와이프/키보드 페이지 넘김 코드 0줄 */
 (function () {
   'use strict';
 
-  var PAGES = ['home', 'brand', 'face', 'body', 'process', 'reviews', 'contact'];
+  var PAGES = ['home', 'brand', 'face', 'body', 'process', 'reviews', 'homecare', 'contact'];
   var ALIASES = {
     event: 'home', top: 'home',
     program: 'face', membership: 'face',
-    faq: 'reviews',
+    faq: 'reviews', reels: 'homecare', reel: 'homecare',
     location: 'contact', footer: 'contact',
     profile: 'brand'
   };

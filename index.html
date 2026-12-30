@@ -20,7 +20,7 @@
 
   <link rel="preload" as="image" href="assets/img/v7_hero.webp" media="(min-width: 761px)">
   <link rel="preload" as="image" href="assets/img/v7_hero_m.webp" media="(max-width: 760px)">
-  <link rel="stylesheet" href="assets/css/style.css?v=14">
+  <link rel="stylesheet" href="assets/css/style.css?v=15">
 
   <script type="application/ld+json">
   {
@@ -69,6 +69,7 @@
           <li><a href="#body" data-nav="body">체형빛</a></li>
           <li><a href="#process" data-nav="process">관리 기준</a></li>
           <li><a href="#reviews" data-nav="reviews">고객 후기</a></li>
+          <li><a href="#homecare" data-nav="homecare">홈케어</a></li>
           <li><a href="#contact" data-nav="contact">문의하기</a></li>
         </ul>
       </nav>
@@ -89,6 +90,7 @@
     <a href="#body" data-nav="body">체형빛</a>
     <a href="#process" data-nav="process">관리 기준</a>
     <a href="#reviews" data-nav="reviews">고객 후기</a>
+    <a href="#homecare" data-nav="homecare">홈케어</a>
     <a href="#contact" data-nav="contact">문의하기</a>
   </nav>
 
@@ -101,7 +103,8 @@
       <a href="#body"><span class="mm-num">04</span><span>체형빛</span></a>
       <a href="#process"><span class="mm-num">05</span><span>관리 기준</span></a>
       <a href="#reviews"><span class="mm-num">06</span><span>고객 후기</span></a>
-      <a href="#contact"><span class="mm-num">07</span><span>문의하기</span></a>
+      <a href="#homecare"><span class="mm-num">07</span><span>홈케어</span></a>
+      <a href="#contact"><span class="mm-num">08</span><span>문의하기</span></a>
     </nav>
     <div class="mm-foot">
       <a class="btn btn-primary btn-block" href="https://m.booking.naver.com/booking/13/bizes/1677944" target="_blank" rel="noopener">첫 방문 10,000원 할인 · 네이버 예약</a>
@@ -113,7 +116,7 @@
     </div>
   </div>
 
-  <!-- ============ DECK (한 화면씩 · 메뉴 클릭 즉시 전환 7페이지) ============ -->
+  <!-- ============ DECK (한 화면씩 · 메뉴 클릭 즉시 전환 8페이지) ============ -->
   <main class="deck" id="main">
 
     <!-- ============ PAGE 1 · HOME (풀스크린 화보 + 첫 방문 이벤트) ============ -->
@@ -409,7 +412,7 @@
           <div class="proc-head">
             <div>
               <p class="eyebrow"><span class="num">05</span>PROCESS · 관리 기준</p>
-              <h2 class="h2">1:1 맞춤 관리는<br>이렇게 진행됩니다</h2>
+              <h2 class="h2">1:1 맞춤 관리는<br> 이렇게 진행됩니다</h2>
             </div>
             <p class="lead">상담과 정밀 피부진단부터 시작합니다.</p>
           </div>
@@ -448,11 +451,11 @@
                   <h3>홈케어 안내</h3>
                   <p>집에서의 클렌징·보습 순서를 간단히 안내합니다.</p>
                 </div>
-                <button class="reel-btn" type="button" data-reel-open aria-haspopup="dialog" aria-controls="reelModal">
+                <a class="reel-btn" href="#homecare">
                   <span class="reel-btn-ico" aria-hidden="true"><svg viewBox="0 0 10 12" width="7" height="9" fill="currentColor"><path d="M0 0l10 6-10 6z"/></svg></span>
                   <span class="reel-btn-txt">홈케어 릴스 보기</span>
                   <span class="reel-btn-arrow" aria-hidden="true">→</span>
-                </button>
+                </a>
               </li>
             </ol>
           </div>
@@ -699,13 +702,47 @@
       </div>
     </section>
 
-    <!-- ============ PAGE 7 · CONTACT (문의하기 + 슬림 푸터) ============ -->
+    <!-- ============ PAGE 7 · HOMECARE (홈케어 릴스 · 셀프 케어 노트) ============ -->
+    <section class="page page-homecare" id="homecare" data-page="homecare" data-label="HOMECARE">
+      <div class="page-scroll">
+        <div class="wrap hc-wrap">
+          <div class="hc-head">
+            <p class="eyebrow"><span class="num">07</span>HOMECARE · 홈케어</p>
+            <h2 class="h2">집에서도 이어가는<br>셀프 케어 노트입니다.</h2>
+            <p class="lead">얼이 &amp; 굴빛이와 함께하는 짧은 홈케어 릴스</p>
+          </div>
+
+          <div class="hc-grid">
+            <button class="hc-card" type="button" data-reel-open aria-haspopup="dialog" aria-controls="reelModal" aria-label="셀프 케어 노트 · 팔자주름 편 홈케어 릴스 보기">
+              <span class="hc-poster">
+                <img src="assets/img/homecare_ep01_poster.webp" alt="셀프 케어 노트 팔자주름 편 홈케어 릴스 표지 — 얼이와 굴빛이" width="720" height="1280" loading="lazy">
+                <span class="hc-play" aria-hidden="true"><svg viewBox="0 0 10 12" width="10" height="12" fill="currentColor"><path d="M0 0l10 6-10 6z"/></svg></span>
+              </span>
+              <span class="hc-info">
+                <span class="hc-en" lang="en">SELF CARE NOTE</span>
+                <span class="hc-title">셀프 케어 노트 · <span class="nowrap">팔자주름 편</span></span>
+                <span class="hc-sub">얼이 &amp; 굴빛이 홈케어 릴스 · 약 30초</span>
+                <span class="hc-more">릴스 보기 <span aria-hidden="true">→</span></span>
+              </span>
+            </button>
+
+            <a class="hc-insta" href="https://www.instagram.com/eolgulbit_aesthetic" target="_blank" rel="noopener">
+              <span class="hc-insta-en" lang="en">INSTAGRAM</span>
+              <span class="hc-insta-title">인스타그램에서 더 보기 <span class="hc-insta-arrow" aria-hidden="true">→</span></span>
+              <span class="hc-insta-sub">새 홈케어 릴스도 인스타그램에 올라옵니다.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE 8 · CONTACT (문의하기 + 슬림 푸터) ============ -->
     <section class="page page-contact" id="contact" data-page="contact" data-label="CONTACT">
       <div class="page-scroll">
         <div class="wrap loc-wrap">
           <div class="loc-head">
             <div>
-              <p class="eyebrow"><span class="num">07</span>CONTACT · 문의하기</p>
+              <p class="eyebrow"><span class="num">08</span>CONTACT · 문의하기</p>
               <h2 class="h2">전주 하가지구, <br class="br-m">하가더루벤스 아파트 맞은편</h2>
             </div>
           </div>
@@ -913,6 +950,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=14"></script>
+  <script src="assets/js/main.js?v=15"></script>
 </body>
 </html>
