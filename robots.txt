@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eolgulbit.github.io/eolgulbit-homepage/sitemap.xml

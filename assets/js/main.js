@@ -1,4 +1,4 @@
-/* 얼굴빛에스테틱 홈페이지 v15 — 메뉴 클릭 즉시 전환형 8페이지 (홈케어 전용 탭 신설)
+/* 얼굴빛에스테틱 홈페이지 v17 — 메뉴 클릭 즉시 전환형 8페이지 (v17: #process FAQ 아코디언 · #faq 해시 이동)
    · 해시 라우터 (#home #brand #face #body #process #reviews #homecare #contact)
    · 회원권 모달 · D-1 무보정 전후 비교 갤러리(카테고리 탭·페이저·확대 모달 ‹ › ← →) · 원장 프로필 모달 · 홈케어 릴스 모달(#reelModal)
    · 모바일 메뉴 · 카드 선택 칩 · 의존성 없음 · 휠/터치 스와이프/키보드 페이지 넘김 코드 0줄 */
@@ -9,7 +9,7 @@
   var ALIASES = {
     event: 'home', top: 'home',
     program: 'face', membership: 'face',
-    faq: 'reviews', reels: 'homecare', reel: 'homecare',
+    faq: 'process', reels: 'homecare', reel: 'homecare',
     location: 'contact', footer: 'contact',
     profile: 'brand'
   };
@@ -108,6 +108,7 @@
     else if (memOpen) closeMem();
     if (isProfile) openProfile();
     else if (profOpen) closeProfile();
+    if (raw === 'faq') scrollToFaq();
   }
 
   window.addEventListener('hashchange', handleHash);
@@ -125,6 +126,32 @@
     if (!p) return;
     var sc = p.querySelector('.page-scroll');
     if (sc) sc.addEventListener('scroll', function () { refreshFit(p); }, { passive: true });
+  });
+
+  /* ---------- v17: FAQ(#faq) 해시로 들어오면 FAQ 블록까지 부드럽게 스크롤 ---------- */
+  function scrollToFaq() {
+    var idx = pageIndexFromHash();
+    if (idx < 0) return;
+    function run() {
+      var fq = document.getElementById('faq');
+      var sc = scrollerOf(idx);
+      if (!fq || !sc) return;
+      var top = fq.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop;
+      var hh = header ? header.getBoundingClientRect().height : 0;
+      sc.scrollTo({ top: Math.max(0, top - hh - 14), behavior: 'smooth' });
+    }
+    run();
+    /* 웹폰트 적용 뒤 레이아웃이 커지므로 한 번 더 보정 */
+    window.setTimeout(run, 350);
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { run(); });
+    }
+    refreshFit(pages[idx]);
+  }
+
+  /* ---------- v17: FAQ 아코디언 열림/닫힘 시 페이지 넘침 힌트 갱신 ---------- */
+  Array.prototype.slice.call(document.querySelectorAll('#faq details')).forEach(function (d) {
+    d.addEventListener('toggle', function () { refreshFit(pages[current]); });
   });
 
   /* ---------- 회원권 모달 ---------- */
@@ -428,6 +455,7 @@
     setActive(idx);
     if (raw === 'membership') openMem();
     if (raw === 'profile') openProfile();
+    if (raw === 'faq') scrollToFaq();
     pages.forEach(refreshFit);
   }
 
